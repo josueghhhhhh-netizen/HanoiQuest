@@ -1,0 +1,714 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hanoi Master</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <section id="welcomeScreen" class="welcome-screen" aria-label="Pantalla de bienvenida">
+    <div class="welcome-bg" aria-hidden="true">
+      <span class="welcome-particle p1"></span>
+      <span class="welcome-particle p2"></span>
+      <span class="welcome-particle p3"></span>
+      <span class="welcome-ring"></span>
+    </div>
+    <div class="welcome-content">
+      <p class="welcome-kicker">La aventura de lógica comienza aquí</p>
+      <h1>HANOI MASTER</h1>
+      <button id="welcomePlayButton" class="welcome-play-button" type="button">JUGAR</button>
+    </div>
+  </section>
+
+  <section id="nameScreen" class="name-screen is-hidden" aria-label="Nombre del jugador">
+    <div class="name-card">
+      <h2>¡Bienvenido a Hanoi Master!</h2>
+      <p>Escribe tu nombre para comenzar tu aventura.</p>
+      <label for="playerNameInput">Tu nombre</label>
+      <input id="playerNameInput" type="text" maxlength="16" autocomplete="off" placeholder="Tu nombre">
+      <small id="nameError" aria-live="polite"></small>
+      <button id="nameContinueButton" class="primary-button" type="button">CONTINUAR</button>
+    </div>
+  </section>
+
+  <section id="mainMenu" class="main-menu is-hidden" aria-label="Menu principal">
+    <div class="menu-bg" aria-hidden="true">
+      <span class="menu-disc disc-a"></span>
+      <span class="menu-disc disc-b"></span>
+      <span class="menu-disc disc-c"></span>
+      <span class="menu-grid"></span>
+    </div>
+
+    <div class="menu-content">
+      <div class="menu-hero">
+        <p class="menu-kicker">Lógica, velocidad y concentración</p>
+        <h1 id="menuLogoTitle">HANOI MASTER</h1>
+        <p id="menuGreeting" class="menu-greeting">Hola, Jugador</p>
+        <p class="menu-copy">Domina la Torre de Hanoi por niveles, mejora tus movimientos y supera tu propio récord.</p>
+      </div>
+
+      <nav class="menu-actions" aria-label="Acciones del menu">
+        <button id="playButton" class="menu-button main-action" type="button">Jugar</button>
+        <button id="levelsButton" class="menu-button" type="button">Niveles</button>
+        <button id="profileButton" class="menu-button" type="button">PERFIL</button>
+        <button id="shopButton" class="menu-button" type="button">TIENDA</button>
+        <button id="settingsButton" class="menu-button" type="button">Configuracion</button>
+        <button id="howToButton" class="menu-button" type="button">Como jugar</button>
+        <button id="secretButton" class="menu-button secret-menu-button" type="button">¿Código secreto?</button>
+      </nav>
+      <button id="customizeButton" class="customize-floating-button" type="button">PERSONALIZACIÓN</button>
+
+      <div class="menu-panels">
+        <article id="levelsPanel" class="menu-panel">
+          <h2>Niveles</h2>
+          <div class="level-grid">
+            <button class="level-card" type="button" data-menu-level="3"><strong>Nivel 1</strong><span>3 discos</span></button>
+            <button class="level-card" type="button" data-menu-level="4"><strong>Nivel 2</strong><span>4 discos</span></button>
+            <button class="level-card" type="button" data-menu-level="5"><strong>Nivel 3</strong><span>5 discos</span></button>
+            <button class="level-card" type="button" data-menu-level="6"><strong>Nivel 4</strong><span>6 discos</span></button>
+            <button class="level-card" type="button" data-menu-level="7"><strong>Nivel 5</strong><span>7 discos</span></button>
+            <button class="level-card" type="button" data-menu-level="8"><strong>Nivel 6</strong><span>Mundo de Bloques</span></button>
+            <button class="level-card" type="button" data-menu-level="9"><strong>Nivel 7</strong><span>Final Absoluto</span></button>
+            <button id="secretLevelCard" class="level-card secret-level-card" type="button" data-menu-level="10" hidden><strong>Nivel 10</strong><span>Secreto legendario</span></button>
+          </div>
+          <div class="records-board">
+            <h3>Tabla de récords</h3>
+            <table>
+              <thead>
+                <tr>
+                  <th>Nivel</th>
+                  <th>Discos</th>
+                  <th>Récord</th>
+                </tr>
+              </thead>
+              <tbody id="menuRecordsBody"></tbody>
+            </table>
+          </div>
+        </article>
+
+        <article id="settingsPanel" class="menu-panel">
+          <h2>Configuracion</h2>
+          <label class="menu-setting menu-check" for="menuSoundToggle">
+            <span>Sonido activo</span>
+            <input id="menuSoundToggle" type="checkbox" checked>
+          </label>
+          <label class="menu-setting" for="menuMusicVolumeControl">
+            <span>Musica</span>
+            <input id="menuMusicVolumeControl" type="range" min="0" max="100" value="88">
+          </label>
+          <label class="menu-setting" for="menuEffectsVolumeControl">
+            <span>Efectos</span>
+            <input id="menuEffectsVolumeControl" type="range" min="0" max="100" value="82">
+          </label>
+          <div class="menu-setting name-setting">
+            <span>Jugador</span>
+            <strong id="settingsPlayerName">Jugador</strong>
+            <button id="changeNameButton" class="secondary-button" type="button">Cambiar nombre</button>
+          </div>
+          <section class="reset-progress-section" aria-label="Reiniciar progreso">
+            <h3>REINICIAR PROGRESO</h3>
+            <p>Borra tu avance y empieza desde cero con otro nombre.</p>
+            <button id="resetProgressButton" class="danger-button" type="button">BORRAR TODO EL PROGRESO</button>
+          </section>
+        </article>
+
+        <article id="profilePanel" class="menu-panel">
+          <h2>Perfil</h2>
+          <section id="profilePreview" class="profile-preview profile-color-blue profile-frame-basic" aria-label="Vista previa del perfil">
+            <div class="profile-avatar-frame">
+              <img id="profilePreviewAvatar" src="icono1.gif" alt="Avatar seleccionado">
+            </div>
+            <div class="profile-preview-info">
+              <span id="profilePreviewTitle" class="profile-title">Novato</span>
+              <strong id="profilePreviewName">Jugador</strong>
+              <small id="profilePreviewMeta">Nivel 1 · 0 XP · 0 monedas</small>
+              <div class="profile-xp-bar" aria-hidden="true">
+                <span id="profileXpBar"></span>
+              </div>
+              <small id="profileXpDetail">XP: 0 / 300</small>
+              <div id="profileMedals" class="profile-medals" aria-label="Medallas del jugador"></div>
+            </div>
+          </section>
+
+          <section class="profile-section xp-section">
+            <h3>Progreso XP</h3>
+            <div class="xp-card">
+              <strong id="profilePlayerLevel">Nivel de jugador 1</strong>
+              <span id="profileXpTotal">XP total: 0</span>
+              <p id="profileNextReward">Próxima recompensa: ICONOEXCLUSIVO en Nivel 5</p>
+            </div>
+            <div id="profileExclusiveRewards" class="exclusive-reward-grid"></div>
+          </section>
+
+          <label class="menu-setting profile-name-field" for="profileNameInput">
+            <span>Nombre del jugador</span>
+            <input id="profileNameInput" type="text" maxlength="16" autocomplete="off" placeholder="Tu nombre">
+          </label>
+
+          <section class="profile-section">
+            <h3>Imagen de perfil</h3>
+            <div id="profileAvatarTabs" class="profile-tabs" role="tablist" aria-label="Tipo de imagen de perfil">
+              <button class="profile-tab is-active" type="button" data-profile-avatar-tab="basic">ICONOS</button>
+              <button class="profile-tab" type="button" data-profile-avatar-tab="premium">AVATARES</button>
+            </div>
+            <div id="profileBasicIconGrid" class="profile-avatar-grid"></div>
+            <div id="profilePremiumAvatarGrid" class="profile-avatar-grid is-hidden"></div>
+            <p id="profilePremiumEmpty" class="profile-empty-message is-hidden">Todavía no has comprado ningún avatar en la tienda.</p>
+          </section>
+
+          <section class="profile-section">
+            <h3>Título</h3>
+            <div id="profileTitleOptions" class="profile-option-grid"></div>
+          </section>
+
+          <section class="profile-section">
+            <h3>Color</h3>
+            <div id="profileColorOptions" class="profile-option-grid profile-colors"></div>
+          </section>
+
+          <p id="profileSaveStatus" class="profile-save-status" aria-live="polite"></p>
+        </article>
+
+        <article id="shopPanel" class="menu-panel shop-panel">
+          <header class="shop-header">
+            <div>
+              <span class="shop-kicker">Tienda Pixel</span>
+              <h2>Tienda</h2>
+            </div>
+            <div class="shop-header-actions">
+              <div class="shop-wallet">
+                <span class="pixel-coin" aria-hidden="true"></span>
+                <strong id="shopCoins">0</strong>
+              </div>
+              <button id="shopExitButton" class="shop-exit-button" type="button">SALIR</button>
+            </div>
+          </header>
+
+          <nav id="shopTabs" class="shop-tabs" aria-label="Categorías de tienda">
+            <button class="shop-tab is-active" type="button" data-shop-category="avatars">AVATARES</button>
+            <button class="shop-tab" type="button" data-shop-category="frames">MARCOS</button>
+            <button class="shop-tab" type="button" data-shop-category="colors">COLORES</button>
+            <button class="shop-tab" type="button" data-shop-category="themes">TEMAS</button>
+          </nav>
+
+          <section class="shop-carousel" aria-label="Productos de la tienda">
+            <button id="shopPrevButton" class="shop-arrow" type="button" aria-label="Ver productos anteriores">‹</button>
+            <div id="shopViewport" class="shop-viewport">
+              <div id="shopProductTrack" class="shop-product-track"></div>
+            </div>
+            <button id="shopNextButton" class="shop-arrow" type="button" aria-label="Ver productos siguientes">›</button>
+          </section>
+
+          <section id="shopProductView" class="shop-product-view" aria-live="polite">
+            <button id="shopBackButton" class="shop-back-button" type="button">VOLVER</button>
+            <div class="shop-product-stage">
+              <span id="shopProductBadge" class="shop-product-badge"></span>
+              <img id="shopProductImage" src="TICONO1.gif" alt="">
+              <div id="shopProductSwatch" class="shop-product-swatch" aria-hidden="true"></div>
+            </div>
+            <div class="shop-product-info">
+              <span id="shopProductLabel" class="shop-kicker">NUEVO AVATAR</span>
+              <h3 id="shopProductName">TICONO1</h3>
+              <span id="shopProductRarity" class="shop-rarity"></span>
+              <p id="shopProductDescription">Avatar de tienda listo para usar.</p>
+              <strong id="shopProductPrice">Gratis</strong>
+              <button id="shopProductAction" class="shop-product-action" type="button">USAR</button>
+            </div>
+          </section>
+
+          <p id="shopStatus" class="profile-save-status" aria-live="polite"></p>
+        </article>
+
+        <article id="howToPanel" class="menu-panel is-active">
+          <h2>Como jugar</h2>
+          <ul class="how-list">
+            <li>Mueve solo el disco superior de una torre.</li>
+            <li>No coloques un disco grande sobre uno pequeño.</li>
+            <li>Lleva todos los discos desde Inicio hasta Meta.</li>
+            <li>Intenta lograrlo con el mínimo de movimientos.</li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <dialog id="customLevelDialog" class="custom-level-dialog">
+    <form method="dialog" class="custom-level-shell">
+      <header class="custom-level-header">
+        <div>
+          <span class="shop-kicker">Personalización</span>
+          <h2>CREADOR DE NIVELES</h2>
+        </div>
+        <button id="closeCustomLevelButton" class="shop-exit-button" type="button">SALIR</button>
+      </header>
+
+      <section class="custom-level-layout">
+        <div class="custom-level-form">
+          <label>
+            <span>Nombre del nivel</span>
+            <input id="customLevelName" type="text" maxlength="20" placeholder="Mi reto Hanoi" autocomplete="off">
+          </label>
+
+          <label>
+            <span>Cantidad de discos</span>
+            <input id="customLevelDiscs" type="range" min="3" max="10" value="5">
+            <strong id="customLevelDiscsValue">5 discos</strong>
+          </label>
+
+          <label>
+            <span>Cantidad de torres</span>
+            <input id="customLevelTowerCount" type="range" min="3" max="5" value="3">
+            <strong id="customLevelTowerCountValue">3 torres</strong>
+          </label>
+
+          <label>
+            <span>Fondo</span>
+            <select id="customLevelBackground">
+              <option value="clasico">Clásico</option>
+              <option value="futurista">Futurista</option>
+              <option value="bosque">Bosque</option>
+              <option value="espacio">Espacio</option>
+              <option value="carnaval">Carnaval</option>
+              <option value="volcan">Volcán</option>
+              <option value="secreto">Secreto</option>
+            </select>
+          </label>
+
+          <label>
+            <span>Tipo de torres</span>
+            <select id="customLevelTowers">
+              <option value="madera">Madera</option>
+              <option value="metal">Metal</option>
+              <option value="cristal">Cristal</option>
+              <option value="bloques">Bloques</option>
+              <option value="volcan">Volcán</option>
+              <option value="digital">Digital</option>
+            </select>
+          </label>
+
+          <label>
+            <span>Color de piezas</span>
+            <select id="customLevelPieces">
+              <option value="clasicos">Colores clásicos</option>
+              <option value="neon">Neón</option>
+              <option value="madera">Madera</option>
+              <option value="bloques">Bloques</option>
+              <option value="magma">Magma</option>
+              <option value="fiesta">Fiesta</option>
+            </select>
+          </label>
+
+          <label>
+            <span>Música</span>
+            <select id="customLevelMusic">
+              <option value="level-1">Música Nivel 1</option>
+              <option value="level-2">Música Nivel 2</option>
+              <option value="level-3">Música Nivel 3</option>
+              <option value="level-4">Música Nivel 4</option>
+              <option value="level-5">Música Nivel 5</option>
+              <option value="level-6">Música Nivel 6</option>
+              <option value="level-7">Música Nivel 7</option>
+              <option value="fiesta">Música Fiesta</option>
+              <option value="none">Sin música</option>
+            </select>
+          </label>
+
+          <label>
+            <span>Dificultad</span>
+            <select id="customLevelDifficulty">
+              <option value="tranquilo">Tranquilo</option>
+              <option value="normal">Normal</option>
+              <option value="desafio">Desafío</option>
+              <option value="experto">Experto</option>
+            </select>
+          </label>
+
+          <p id="customLevelMessage" class="profile-save-status" aria-live="polite"></p>
+          <div class="custom-level-actions">
+            <button id="saveCustomLevelButton" class="primary-button" type="button">Guardar nivel</button>
+            <button id="testCustomLevelButton" class="secondary-button" type="button">Probar nivel</button>
+          </div>
+        </div>
+
+        <div class="custom-preview-card">
+          <h3 id="customPreviewName">Mi reto Hanoi</h3>
+          <div id="customLevelPreview" class="custom-level-preview preview-bg-clasico preview-towers-madera preview-pieces-clasicos"></div>
+        </div>
+      </section>
+
+      <section class="custom-level-list-section">
+        <h3>MIS NIVELES</h3>
+        <div id="customLevelsList" class="custom-level-list"></div>
+      </section>
+    </form>
+  </dialog>
+
+  <main id="gameScreen" class="app-shell game-screen is-hidden">
+    <section class="topbar" aria-label="Panel principal">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">H</span>
+        <div>
+          <h1>Hanoi Master</h1>
+          <p>Resuelve la torre con lógica, precisión y rapidez.</p>
+        </div>
+      </div>
+
+      <div class="controls">
+        <label class="level-picker" for="levelSelect">
+          <span>Nivel</span>
+          <select id="levelSelect">
+            <option value="3">1 - 3 discos</option>
+            <option value="4">2 - 4 discos</option>
+            <option value="5">3 - 5 discos</option>
+            <option value="6">4 - 6 discos</option>
+            <option value="7">5 - 7 discos</option>
+            <option value="8">6 - Mundo de Bloques</option>
+            <option value="9">7 - Final Absoluto</option>
+            <option id="secretLevelOption" value="10" hidden>10 - Secreto</option>
+          </select>
+        </label>
+
+        <label class="music-toggle" for="soundToggle">
+          <input id="soundToggle" type="checkbox" checked>
+          <span>Sonido</span>
+        </label>
+
+        <label class="volume-control" for="musicVolumeControl">
+          <span>Musica</span>
+          <input id="musicVolumeControl" type="range" min="0" max="100" value="88">
+        </label>
+
+        <label class="volume-control" for="effectsVolumeControl">
+          <span>Efectos</span>
+          <input id="effectsVolumeControl" type="range" min="0" max="100" value="82">
+        </label>
+
+        <button id="hintButton" class="secondary-button" type="button">Pista</button>
+        <button id="resetButton" class="primary-button" type="button">Reiniciar</button>
+        <button id="menuButton" class="secondary-button" type="button">Menu</button>
+        <button id="surrenderButton" class="surrender-button" type="button">Rendirse</button>
+      </div>
+    </section>
+
+    <section class="stats" aria-label="Estado de la partida">
+      <article>
+        <span>Nivel actual</span>
+        <strong id="currentLevelDisplay">1</strong>
+      </article>
+      <article>
+        <span>Movimientos</span>
+        <strong id="moveCounter">0</strong>
+      </article>
+      <article>
+        <span>Tiempo</span>
+        <strong id="timer">00:00</strong>
+      </article>
+      <article>
+        <span>Objetivo mínimo</span>
+        <strong id="minimumMoves">7</strong>
+      </article>
+      <article>
+        <span>Récord</span>
+        <strong id="record">--</strong>
+      </article>
+      <article>
+        <span>Pistas</span>
+        <strong id="hintPointsDisplay">0</strong>
+      </article>
+    </section>
+
+    <section class="game-area" aria-label="Zona de juego">
+      <div id="ambientLayer" class="ambient-layer" aria-hidden="true"></div>
+      <div id="hintVisual" class="hint-visual" aria-hidden="true"></div>
+      <div class="tower" data-tower="0" role="button" tabindex="0" aria-label="Torre inicial">
+        <div class="pole"></div>
+        <div class="disc-stack"></div>
+        <span>Inicio</span>
+      </div>
+      <div class="tower" data-tower="1" role="button" tabindex="0" aria-label="Torre auxiliar">
+        <div class="pole"></div>
+        <div class="disc-stack"></div>
+        <span>Auxiliar</span>
+      </div>
+      <div class="tower" data-tower="2" role="button" tabindex="0" aria-label="Torre objetivo">
+        <div class="pole"></div>
+        <div class="disc-stack"></div>
+        <span>Meta</span>
+      </div>
+    </section>
+
+    <section class="feedback" aria-live="polite">
+      <p id="message">Selecciona una torre para tomar el disco superior.</p>
+    </section>
+
+    <div id="levelTransition" class="level-transition" aria-live="polite">
+      <span id="levelTransitionText">NIVEL 2</span>
+    </div>
+  </main>
+
+  <dialog id="victoryDialog" class="victory-dialog">
+    <div class="confetti-layer" id="confettiLayer" aria-hidden="true"></div>
+    <div class="trumpets" aria-hidden="true"><span></span><span></span></div>
+    <div class="trophy" aria-hidden="true">&#127942;</div>
+    <h2>¡NIVEL COMPLETADO!</h2>
+    <div class="victory-summary">
+      <article>
+        <span>Movimientos</span>
+        <strong id="victoryMoves">0</strong>
+      </article>
+      <article>
+        <span>Tiempo</span>
+        <strong id="victoryTime">00:00</strong>
+      </article>
+      <article>
+        <span>Recompensa</span>
+        <strong id="victoryHints">+2</strong>
+      </article>
+      <article>
+        <span>Récord personal</span>
+        <strong id="victoryRecord">--</strong>
+      </article>
+    </div>
+    <p id="victoryText"></p>
+    <p id="victoryXpText" class="victory-xp-text"></p>
+    <details class="records-board victory-records">
+      <summary class="records-toggle">VER RÉCORDS POR NIVEL</summary>
+      <div class="records-panel">
+        <table>
+          <thead>
+            <tr>
+              <th>Nivel</th>
+              <th>Discos</th>
+              <th>Récord</th>
+            </tr>
+          </thead>
+          <tbody id="victoryRecordsBody"></tbody>
+        </table>
+      </div>
+    </details>
+    <div class="victory-actions">
+      <button id="playAgainButton" class="primary-button" type="button">Repetir nivel</button>
+      <button id="victoryLevelsButton" class="secondary-button" type="button">Seleccionar nivel</button>
+      <button id="victoryMenuButton" class="secondary-button" type="button">Menu principal</button>
+    </div>
+  </dialog>
+
+  <dialog id="secretDialog" class="secret-dialog">
+    <h2>¿Código secreto?</h2>
+    <p id="secretIntro">Ordena las figuras de menor a mayor para descubrir el código oculto.</p>
+    <div id="secretShapes" class="secret-shapes" aria-label="Puzzle de figuras">
+      <button type="button" data-secret-order="3" style="--size: 58px; --shape-color: #8338ec;">◆</button>
+      <button type="button" data-secret-order="1" style="--size: 34px; --shape-color: #06d6a0;">●</button>
+      <button type="button" data-secret-order="4" style="--size: 72px; --shape-color: #f4b942;">★</button>
+      <button type="button" data-secret-order="2" style="--size: 46px; --shape-color: #118ab2;">■</button>
+    </div>
+    <p id="secretPuzzleMessage" class="secret-message">Toca las figuras en orden correcto.</p>
+    <div id="secretCodePanel" class="secret-code-panel" hidden>
+      <strong>CÓDIGO DESCUBIERTO</strong>
+      <span>HanoiXD</span>
+      <label for="secretCodeInput">Ingresa el código</label>
+      <input id="secretCodeInput" type="text" autocomplete="off" placeholder="Escribe el código">
+      <button id="unlockSecretButton" class="primary-button" type="button">Desbloquear</button>
+    </div>
+    <button id="closeSecretButton" class="secondary-button" type="button">Cerrar</button>
+  </dialog>
+
+
+  <dialog id="surrenderConfirmDialog" class="confirm-dialog">
+    <h2>¿Seguro que deseas rendirte?</h2>
+    <p>Si abandonas, el nivel terminará y verás tu resumen de intento.</p>
+    <div class="confirm-actions">
+      <button id="continueButton" class="secondary-button" type="button">Continuar</button>
+      <button id="confirmSurrenderButton" class="surrender-button" type="button">Rendirse</button>
+    </div>
+  </dialog>
+
+  <dialog id="defeatDialog" class="defeat-dialog">
+    <div class="defeat-particles" id="defeatParticles" aria-hidden="true"></div>
+    <h2 class="abandono-titulo"><span>HAS</span><span>ABANDONADO</span></h2>
+    <p id="defeatEncouragement">Siempre puedes volver a intentarlo.</p>
+    <section class="defeat-summary" aria-label="Resumen de derrota">
+      <article>
+        <span>Nivel alcanzado</span>
+        <strong id="defeatLevel">Nivel 1</strong>
+      </article>
+      <article>
+        <span>Tiempo jugado</span>
+        <strong id="defeatTime">00:00</strong>
+      </article>
+      <article>
+        <span>Movimientos</span>
+        <strong id="defeatMoves">0</strong>
+      </article>
+    </section>
+    <div class="defeat-actions">
+      <button id="retryAfterSurrenderButton" class="primary-button" type="button">Reintentar</button>
+      <button id="selectLevelAfterSurrenderButton" class="secondary-button" type="button">Seleccionar nivel</button>
+      <button id="menuAfterSurrenderButton" class="secondary-button" type="button">Menu principal</button>
+      <button id="exitGameButton" class="secondary-button exit-game-button" type="button">Salir del juego</button>
+    </div>
+  </dialog>
+
+  <dialog id="exitConfirmDialog" class="confirm-dialog exit-confirm-dialog">
+    <h2>¿Deseas salir de Hanoi Master?</h2>
+    <p>Tu progreso será guardado.</p>
+    <div class="confirm-actions">
+      <button id="cancelExitButton" class="secondary-button" type="button">Cancelar</button>
+      <button id="confirmExitButton" class="surrender-button" type="button">Salir</button>
+    </div>
+  </dialog>
+
+  <dialog id="resetProgressDialog" class="confirm-dialog reset-progress-dialog">
+    <h2>¿Seguro que deseas borrar todo tu progreso?</h2>
+    <p>Se eliminará todo tu progreso, récords, niveles desbloqueados, puntos de pista y la personalización de tu perfil. Esta acción no se puede deshacer.</p>
+    <div class="reset-delete-list">
+      <span>Se eliminarán:</span>
+      <ul>
+        <li>Nombre del jugador.</li>
+        <li>Avatar, título, color y marco del perfil.</li>
+        <li>Niveles desbloqueados.</li>
+        <li>Niveles completados.</li>
+        <li>Récords y movimientos guardados.</li>
+        <li>Puntos de pista.</li>
+        <li>Código secreto descubierto.</li>
+        <li>Nivel 10 desbloqueado.</li>
+        <li>Configuración del juego.</li>
+      </ul>
+    </div>
+    <div class="confirm-actions">
+      <button id="cancelResetProgressButton" class="secondary-button" type="button">Cancelar</button>
+      <button id="confirmResetProgressButton" class="danger-button" type="button">Sí, borrar todo</button>
+    </div>
+  </dialog>
+
+  <dialog id="finalVictoryDialog" class="final-victory-dialog">
+    <div class="confetti-layer" id="finalConfettiLayer" aria-hidden="true"></div>
+    <div class="final-trophy" aria-hidden="true">&#127942;</div>
+    <h2>FELICIDADES</h2>
+    <p>HAS COMPLETADO HANOI MASTER</p>
+    <section class="final-stats" aria-label="Resumen final">
+      <article>
+        <span>Tiempo total</span>
+        <strong id="finalTotalTime">00:00</strong>
+      </article>
+      <article>
+        <span>Movimientos totales</span>
+        <strong id="finalTotalMoves">0</strong>
+      </article>
+      <article>
+        <span>Récord final</span>
+        <strong id="finalRecord">--</strong>
+      </article>
+      <article>
+        <span>Monedas ganadas</span>
+        <strong id="finalCoinsEarned">0</strong>
+      </article>
+    </section>
+    <p id="finalRewardText" class="final-reward-text"></p>
+    <p id="finalXpText" class="final-reward-text"></p>
+    <div class="final-actions">
+      <button id="finalReplayButton" class="primary-button" type="button">Volver a jugar</button>
+      <button id="finalLevelsButton" class="secondary-button" type="button">Seleccionar nivel</button>
+      <button id="finalMenuButton" class="secondary-button" type="button">Menu</button>
+    </div>
+    <footer class="credits">
+      <strong>Desarrollado por:</strong>
+      <span>Tu nombre</span>
+      <span id="finalPlayerName">Jugador: Jugador</span>
+      <small>Gracias por jugar.</small>
+    </footer>
+  </dialog>
+
+  <dialog id="lockedLevelDialog" class="locked-level-dialog">
+    <div class="locked-character" aria-hidden="true">
+      <span class="locked-face">😠</span>
+      <span class="locked-hand left">✋</span>
+      <span class="locked-hand right">✋</span>
+    </div>
+    <h2>¡Nivel bloqueado!</h2>
+    <p id="lockedLevelMessage">Debes completar el Nivel 1 para desbloquear este desafío.</p>
+    <button id="lockedLevelOkButton" class="primary-button" type="button">ENTENDIDO</button>
+  </dialog>
+
+  <div id="easterEggOverlay" class="easter-egg-overlay" aria-hidden="true">
+    <div id="secretKeypad" class="secret-keypad" hidden>
+      <div class="secret-dots" aria-hidden="true">
+        <span></span><span></span><span></span><span></span><span></span><span></span>
+      </div>
+      <div class="secret-number-grid" aria-label="Panel numérico">
+        <button type="button" data-secret-digit="1">1</button>
+        <button type="button" data-secret-digit="2">2</button>
+        <button type="button" data-secret-digit="3">3</button>
+        <button type="button" data-secret-digit="4">4</button>
+        <button type="button" data-secret-digit="5">5</button>
+        <button type="button" data-secret-digit="6">6</button>
+        <button type="button" data-secret-digit="7">7</button>
+        <button type="button" data-secret-digit="8">8</button>
+        <button type="button" data-secret-digit="9">9</button>
+        <button type="button" data-secret-digit="clear">×</button>
+        <button type="button" data-secret-digit="0">0</button>
+        <button type="button" data-secret-digit="back">⌫</button>
+      </div>
+    </div>
+    <video id="easterEggVideo" class="easter-egg-video" src="assets/video/homero.mp4" preload="metadata" playsinline></video>
+  </div>
+
+  <div id="easterEggToast" class="easter-egg-toast" role="status" aria-live="polite">Tú no viste nada 😈</div>
+
+  <div id="adminToast" class="admin-toast" role="status" aria-live="polite">MODO PROGRAMADOR ACTIVADO</div>
+
+  <dialog id="adminDialog" class="admin-dialog">
+    <h2>Modo programador</h2>
+    <p>Herramientas temporales de prueba para revisar Hanoi Master.</p>
+
+    <section class="admin-section">
+      <h3>Niveles</h3>
+      <div id="adminLevelGrid" class="admin-grid"></div>
+    </section>
+
+    <section class="admin-section">
+      <h3>Progreso</h3>
+      <div class="admin-actions">
+        <button id="adminUnlockAllButton" type="button">Desbloquear todos</button>
+        <button id="adminLockAllButton" type="button">Bloquear todos</button>
+      </div>
+    </section>
+
+    <section class="admin-section">
+      <h3>Pistas</h3>
+      <p>Pistas actuales: <strong id="adminHintPoints">0</strong></p>
+      <div class="admin-actions">
+        <button id="adminAddHintsButton" type="button">Sumar puntos</button>
+        <button id="adminResetHintsButton" type="button">Reiniciar pistas</button>
+      </div>
+    </section>
+
+    <section class="admin-section">
+      <h3>Récords</h3>
+      <div id="adminRecordsList" class="admin-records"></div>
+      <button id="adminClearRecordsButton" type="button">Borrar récords</button>
+    </section>
+
+    <section class="admin-section">
+      <h3>Pruebas rápidas</h3>
+      <div class="admin-actions">
+        <button id="adminVictoryButton" type="button">Probar victoria</button>
+        <button id="adminDefeatButton" type="button">Probar derrota</button>
+        <button id="adminEasterEggButton" type="button">Probar Homero</button>
+        <button id="adminSoundsButton" type="button">Probar sonidos</button>
+        <button id="adminGifsButton" type="button">Probar fondos GIF</button>
+      </div>
+    </section>
+
+    <div class="admin-footer">
+      <button id="adminExitButton" class="danger-button" type="button">Salir del modo programador</button>
+    </div>
+  </dialog>
+
+  <script src="script.js"></script>
+</body>
+</html>
